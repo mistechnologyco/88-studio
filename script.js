@@ -557,6 +557,48 @@ setTimeout(() => {
             changeLanguage(this.getAttribute('data-lang'));
         });
     });
+    
+    // Language Dropdown
+    const langDropdown = document.querySelector('.lang-dropdown');
+    const langTrigger = document.querySelector('.lang-trigger');
+    const langOptions = document.querySelectorAll('.lang-option');
+    const currentLangSpan = document.querySelector('.current-lang');
+    
+    if (langTrigger) {
+        langTrigger.addEventListener('click', function(e) {
+            e.preventDefault();
+            langDropdown.classList.toggle('active');
+        });
+    }
+    
+    langOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            const lang = this.getAttribute('data-lang');
+            const langText = this.textContent;
+            
+            // Update active state
+            langOptions.forEach(opt => opt.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Update current language display
+            if (currentLangSpan) {
+                currentLangSpan.textContent = lang.toUpperCase();
+            }
+            
+            // Change language
+            changeLanguage(lang);
+            
+            // Close dropdown
+            langDropdown.classList.remove('active');
+        });
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        if (langDropdown && !langDropdown.contains(e.target)) {
+            langDropdown.classList.remove('active');
+        }
+    });
 }, 100);
 
 console.log('88 Studio Keratin Ankara - Website Loaded');
